@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pando — Keep humans in the loop</title>
+<meta name="description" content="Pando uses natural voice conversations to continuously collect opinions, interests, concerns and votes from customers and citizens — turning them into live insights you can act on.">
+<meta name="theme-color" content="#F6F3EA">
+<meta name="color-scheme" content="light">
+<meta property="og:title" content="Pando — Keep humans in the loop">
+<meta property="og:description" content="The smarter way to continuously collect what people think — through natural voice conversations.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pand.ooo">
+<link rel="canonical" href="https://pand.ooo">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%2335592D'/><circle cx='16' cy='16' r='5' fill='%23F6F3EA'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Pando",
+  "legalName": "Pando SAS",
+  "url": "https://pand.ooo",
+  "email": "support@cod.ooo",
+  "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
+  "slogan": "Keep humans in the loop"
+}
+</script>
+<style>
+/* ================================================================
+   PANDO — design system
+   Concept : la forêt Pando — des milliers de voix, un seul organisme.
+   ================================================================ */
+:root{
+  color-scheme:light;
+  /* palette */
+  --paper:#F6F3EA;
+  --paper-deep:#F6F3EA;
+  --card:#F6F3EA;
+  --forest:#16241A;        /* encre */
+  --forest-2:#1B2E21;      /* section sombre */
+  --forest-3:#233A2A;
+  --pine:#35592D;          /* vert principal */
+  --pine-bright:#4C7A3C;
+  --leaf:#7FA05B;
+  --leaf-pale:#E4EBD2;
+  --gold:#B98A34;
+  --gold-deep:#8A6323;
+  --gold-pale:#F1E5C8;
+  --ink-dim:#57614F;
+  --ink-faint:#8B927F;
+  --line:rgba(22,36,26,.12);
+  --line-strong:rgba(22,36,26,.22);
+  --line-dark:rgba(246,243,234,.14);
+  /* type */
+  --f-display:'Inter',-apple-system,system-ui,sans-serif;
+  --f-body:'Inter',-apple-system,system-ui,sans-serif;
+  --f-mono:'Inter',-apple-system,system-ui,sans-serif;
+  /* layout */
+  --maxw:1160px;
+  --tap:48px;
+  --r:14px;
+  --sh-sm:0 2px 6px rgba(22,36,26,.07),0 1px 2px rgba(22,36,26,.05);
+  --sh-md:0 16px 40px rgba(22,36,26,.12),0 4px 12px rgba(22,36,26,.07);
+  --sh-lg:0 30px 70px rgba(22,36,26,.18),0 8px 20px rgba(22,36,26,.08);
+  --ease:cubic-bezier(.22,.8,.26,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;background:var(--paper);}
+body{
+  background:var(--paper);color:var(--forest);
+  font-family:var(--f-body);font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;max-width:100%;}
+button{font:inherit;cursor:pointer;}
+ul{list-style:none;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+section{position:relative;scroll-margin-top:84px;}
+::selection{background:var(--leaf-pale);color:var(--pine);}
+:focus-visible{outline:2.5px solid var(--pine-bright);outline-offset:3px;border-radius:6px;}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.skip-link{position:absolute;left:20px;top:-64px;z-index:200;background:var(--pine);color:#fff;font-weight:600;font-size:14px;padding:13px 20px;border-radius:0 0 10px 10px;transition:top .18s ease;}
+.skip-link:focus{top:0;}
+[data-lang][hidden]{display:none !important;}
+
+/* ---------- motion foundation ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.rv.on{opacity:1;transform:none;}
+.rv-l{opacity:0;transform:translateX(-30px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.rv-r{opacity:0;transform:translateX(30px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
+.rv-l.on,.rv-r.on{opacity:1;transform:none;}
+.d1{transition-delay:.08s;}.d2{transition-delay:.16s;}.d3{transition-delay:.24s;}
+.d4{transition-delay:.32s;}.d5{transition-delay:.40s;}.d6{transition-delay:.48s;}
+@media (prefers-reduced-motion:reduce){.rv,.rv-l,.rv-r{opacity:1 !important;transform:none !important;}}
+
+/* ---------- typographie ---------- */
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:-0.03em;color:var(--forest);text-wrap:balance;}
+h2{font-size:clamp(30px,4.6vw,46px);line-height:1.08;margin-bottom:18px;}
+h2 em,h1 em{font-style:italic;color:var(--pine);}
+h3{font-size:20px;font-weight:600;}
+p{color:var(--ink-dim);}
+.lede{font-size:clamp(16px,1.9vw,18px);line-height:1.7;max-width:620px;color:var(--ink-dim);}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--f-mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--pine-bright);margin-bottom:18px;
+}
+.eyebrow .num{color:var(--gold);}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--pine-bright);}
+
+/* ---------- onde vocale (motif signature) ---------- */
+.wave{display:inline-flex;align-items:center;gap:3px;height:18px;}
+.wave i{width:3px;border-radius:3px;background:var(--pine-bright);height:30%;animation:eq 1.1s ease-in-out infinite;}
+.wave i:nth-child(1){animation-delay:0s}.wave i:nth-child(2){animation-delay:.15s}
+.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+.wave i:nth-child(5){animation-delay:.6s}
+.wave.gold i{background:var(--gold);}
+.wave.light i{background:var(--leaf-pale);}
+@keyframes eq{0%,100%{height:25%}50%{height:100%}}
+@media (prefers-reduced-motion:reduce){.wave i{height:60%;animation:none;}}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(246,243,234,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);transition:box-shadow .3s ease;
+}
+header.scrolled{box-shadow:0 6px 24px rgba(22,36,26,.08);}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0%;background:linear-gradient(90deg,var(--pine),var(--gold));z-index:101;}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 28px;max-width:var(--maxw);margin:0 auto;min-height:68px;}
+.logo{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;letter-spacing:-.03em;color:var(--forest);}
+.logo-mark{width:34px;height:34px;flex-shrink:0;}
+.logo small{display:block;font-family:var(--f-mono);font-weight:400;font-size:9px;color:var(--ink-faint);letter-spacing:.08em;line-height:1.3;}
+.navlinks{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--ink-dim);}
+.navlinks a{position:relative;padding:10px 2px;transition:color .2s ease;}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:6px;width:0;height:1.5px;background:var(--pine-bright);transition:width .3s var(--ease);}
+.navlinks a:hover{color:var(--forest);}
+.navlinks a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.lang{display:inline-flex;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:var(--card);}
+.lang button{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--ink-faint);background:transparent;border:none;padding:0 13px;min-height:38px;transition:all .18s ease;}
+.lang button[aria-pressed="true"]{background:var(--pine);color:#fff;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-family:var(--f-body);font-weight:600;font-size:14.5px;
+  background:var(--pine);color:#fff;border:none;border-radius:11px;
+  padding:0 24px;min-height:var(--tap);white-space:nowrap;
+  transition:background .2s ease,transform .2s var(--ease),box-shadow .25s ease;
+  box-shadow:var(--sh-sm);
+}
+.btn:hover{background:var(--pine-bright);transform:translateY(-2px);box-shadow:var(--sh-md);}
+.btn:active{transform:translateY(0);}
+.btn-ghost{background:transparent;color:var(--forest);border:1.5px solid var(--line-strong);box-shadow:none;}
+.btn-ghost:hover{border-color:var(--pine);color:var(--pine);}
+
+.menu-btn{display:none;background:transparent;border:1.5px solid var(--line-strong);border-radius:10px;width:44px;height:44px;align-items:center;justify-content:center;color:var(--forest);}
+.mobile-menu{display:none;flex-direction:column;background:var(--paper);border-bottom:1px solid var(--line);padding:6px 28px 22px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{padding:14px 4px;font-size:15.5px;font-weight:500;color:var(--ink-dim);border-bottom:1px solid var(--line);display:flex;align-items:center;min-height:var(--tap);}
+.mobile-menu a:last-of-type{border-bottom:none;}
+@media (max-width:960px){.navlinks,.nav .btn,.nav .lang{display:none;}.menu-btn{display:flex;}}
+@media (min-width:961px){.mobile-lang{display:none;}}
+
+/* ---------- HERO ---------- */
+.hero{padding:88px 0 0;overflow:hidden;position:relative;}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;position:relative;z-index:2;}
+.hero h1{font-size:clamp(40px,6.2vw,72px);line-height:1.03;margin-bottom:26px;font-weight:700;letter-spacing:-.04em;}
+.hero h1 .word{display:inline-block;opacity:0;transform:translateY(34px) rotate(1.5deg);animation:wordIn 1s var(--ease) forwards;}
+@keyframes wordIn{to{opacity:1;transform:none;}}
+.hero h1 .underlined{position:relative;white-space:nowrap;}
+.hero h1 .underlined svg{position:absolute;left:-2%;bottom:-.12em;width:104%;height:.32em;overflow:visible;}
+.hero h1 .underlined path{fill:none;stroke:var(--gold);stroke-width:7;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.2s var(--ease) 1s forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.hero-sub{font-size:clamp(19px,2.4vw,24px);font-weight:600;color:var(--forest);margin-bottom:16px;line-height:1.4;letter-spacing:-.02em;}
+.hero .lede{margin-bottom:8px;}
+.hero-strong{font-weight:600;color:var(--forest);font-size:16.5px;margin:14px 0 26px;max-width:560px;line-height:1.6;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:stretch;}
+.cta-input{
+  font-family:var(--f-body);font-size:15px;color:var(--forest);
+  background:var(--card);border:1.5px solid var(--line-strong);border-radius:11px;
+  padding:0 16px;min-height:var(--tap);min-width:240px;flex:1 1 240px;max-width:330px;
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.cta-input:focus{border-color:var(--pine-bright);box-shadow:0 0 0 4px rgba(76,122,60,.14);outline:none;}
+.cta-input::placeholder{color:var(--ink-faint);}
+.cta-micro{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-faint);margin-top:14px;letter-spacing:.02em;}
+.form-confirm{display:none;align-items:center;gap:9px;margin-top:12px;font-family:var(--f-mono);font-size:12.5px;color:var(--pine);background:var(--leaf-pale);border:1px solid var(--leaf);border-radius:9px;padding:10px 14px;}
+.form-confirm.show{display:flex;animation:wordIn .5s var(--ease);}
+
+/* grove — le réseau racinaire animé */
+.grove{position:absolute;top:-30px;right:-140px;width:640px;height:640px;pointer-events:none;z-index:1;opacity:.9;}
+.grove path{fill:none;stroke:var(--pine);stroke-width:1.3;opacity:.28;stroke-dasharray:600;stroke-dashoffset:600;}
+.grove circle{fill:var(--pine-bright);opacity:0;transform-origin:center;}
+.grove .g-center{fill:var(--gold);}
+.grove.play path{animation:grow 2.4s var(--ease) forwards;}
+.grove.play circle{animation:pop .7s var(--ease) forwards,pulse 3.6s ease-in-out 1.2s infinite;}
+@keyframes grow{to{stroke-dashoffset:0;}}
+@keyframes pop{from{opacity:0;transform:scale(.2);}to{opacity:.85;transform:scale(1);}}
+@keyframes pulse{0%,100%{opacity:.85;}50%{opacity:.4;}}
+@media (max-width:1100px){.grove{opacity:.35;right:-260px;}}
+
+/* ---------- téléphone (hero, à droite) ---------- */
+.phone-wrap{display:flex;justify-content:flex-end;perspective:1200px;}
+.phone{
+  width:min(312px,100%);position:relative;
+  background:linear-gradient(155deg,#3D4E40 0%,#1A2A1E 45%,#101A12 100%);
+  border-radius:50px;padding:11px;
+  box-shadow:
+    0 60px 110px rgba(22,36,26,.35),
+    0 18px 40px rgba(22,36,26,.22),
+    inset 0 1.5px 1px rgba(255,255,255,.22),
+    inset 0 -1px 3px rgba(0,0,0,.5);
+  transform:rotate(1.8deg);transition:transform .55s var(--ease);
+}
+.phone:hover{transform:rotate(0deg) translateY(-8px);}
+.phone::before,.phone::after{content:"";position:absolute;right:-2.5px;width:3px;border-radius:3px;background:linear-gradient(180deg,#2A3A2E,#0D150E);}
+.phone::before{top:118px;height:58px;}
+.phone::after{top:188px;height:36px;}
+.phone-btn-l{position:absolute;left:-2.5px;top:100px;width:3px;height:30px;border-radius:3px;background:linear-gradient(180deg,#2A3A2E,#0D150E);}
+.phone-island{
+  position:absolute;top:21px;left:50%;transform:translateX(-50%);
+  width:92px;height:25px;background:#080D09;border-radius:99px;z-index:6;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),0 1px 3px rgba(0,0,0,.4);
+}
+.phone-island::after{content:"";position:absolute;right:9px;top:50%;transform:translateY(-50%);width:9px;height:9px;border-radius:50%;background:#16241A;box-shadow:inset 0 0 3px rgba(140,190,150,.55);}
+.phone-screen{
+  background:var(--paper);
+  border-radius:40px;overflow:hidden;display:flex;flex-direction:column;
+  height:588px;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(22,36,26,.06);
+}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:17px 26px 8px;font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--forest);}
+.ph-icons{display:inline-flex;gap:6px;align-items:center;color:var(--forest);}
+.ph-icons svg{display:inline-block;}
+.phone-callhead{display:flex;align-items:center;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line);}
+.ph-avatar{
+  width:42px;height:42px;border-radius:50%;background:var(--pine);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 0 3px var(--leaf-pale),0 3px 8px rgba(22,36,26,.18);
+}
+.ph-avatar svg{width:25px;height:25px;}
+.ph-id{flex:1;min-width:0;}
+.ph-id b{display:block;font-weight:700;font-size:16.5px;color:var(--forest);line-height:1.15;}
+.call-live{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--pine);margin-top:2px;}
+.dot-live{width:7px;height:7px;border-radius:50%;background:var(--pine-bright);animation:pulse 1.8s ease-in-out infinite;flex-shrink:0;}
+.phone-chat{flex:1;overflow:hidden;padding:16px 15px 6px;display:flex;flex-direction:column;}
+#demoFlow{display:flex;flex-direction:column;}
+.bubble{border-radius:17px;padding:10px 14px;font-size:12.8px;line-height:1.45;margin-bottom:9px;max-width:88%;box-shadow:0 1px 3px rgba(22,36,26,.07);}
+.bubble.them{background:var(--paper);color:var(--forest);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start;}
+.bubble.me{background:var(--pine);color:#fff;margin-left:auto;border-bottom-right-radius:6px;box-shadow:0 3px 8px rgba(53,89,45,.25);}
+.bubble .wave{margin-left:8px;transform:translateY(2px);height:11px;}
+#demoFlow [data-step]{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease;}
+#demoFlow [data-step].show{opacity:1;transform:none;}
+.typing{display:inline-flex;gap:5px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:17px;border-bottom-left-radius:6px;padding:11px 15px;margin-bottom:9px;align-self:flex-start;}
+.typing[hidden]{display:none;}
+.typing b{width:6px;height:6px;border-radius:50%;background:var(--ink-faint);animation:tdot 1.1s infinite ease-in-out;}
+.typing b:nth-child(2){animation-delay:.18s;}.typing b:nth-child(3){animation-delay:.36s;}
+@keyframes tdot{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}
+.call-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.dtag{font-family:var(--f-mono);font-size:9.5px;background:var(--gold-pale);color:var(--gold-deep);padding:5px 9px;border-radius:6px;letter-spacing:.02em;}
+.dtag.green{background:var(--leaf-pale);color:var(--pine);}
+.phone-controls{display:flex;justify-content:center;align-items:center;gap:24px;padding:13px 0 22px;border-top:1px solid var(--line);}
+.pc-btn{
+  width:48px;height:48px;border-radius:50%;background:var(--paper);border:1px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;color:var(--forest);
+  box-shadow:var(--sh-sm);transition:transform .2s var(--ease),box-shadow .2s ease;
+}
+.pc-btn:hover{transform:translateY(-3px);box-shadow:var(--sh-md);}
+.pc-btn svg{width:20px;height:20px;}
+.pc-btn.end{background:#C0452F;border-color:#A63A26;color:#fff;box-shadow:0 8px 18px rgba(192,69,47,.4);}
+.pc-btn.end:hover{background:#D14F37;}
+
+/* marquee bandeau */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-deep);padding:16px 0;margin-top:76px;overflow:hidden;}
+.marquee{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite;}
+.strip:hover .marquee{animation-play-state:paused;}
+.marquee-inner{display:flex;align-items:center;gap:44px;padding-right:44px;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);white-space:nowrap;}
+.marquee-inner b{color:var(--gold);font-weight:400;}
+@keyframes slide{to{transform:translateX(-50%);}}
+@media (prefers-reduced-motion:reduce){.marquee{animation:none;flex-wrap:wrap;width:auto;}}
+
+/* ---------- sections ---------- */
+.sec{padding:104px 0;}
+.sec + .sec{border-top:1px solid var(--line);}
+.sec-head{max-width:680px;margin-bottom:52px;}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+.sec-head.center .eyebrow{justify-content:center;}
+.sec-head.center .lede{margin:0 auto;}
+@media (max-width:880px){.sec{padding:76px 0;}}
+
+/* statement (big idea, promise) */
+.statement{font-size:clamp(26px,4vw,42px);line-height:1.22;font-weight:600;letter-spacing:-.03em;color:var(--forest);max-width:880px;margin:0 auto;text-align:center;}
+.statement em{font-style:italic;color:var(--pine);}
+.statement .hl{background:linear-gradient(var(--gold-pale),var(--gold-pale)) no-repeat 0 78%/100% 36%;padding:0 3px;}
+
+/* grille de cartes */
+.grid{display:grid;gap:20px;}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g3{grid-template-columns:repeat(3,1fr);}
+.g4{grid-template-columns:repeat(4,1fr);}
+@media (max-width:980px){.g3,.g4{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr;}}
+.card{
+  background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r);
+  padding:26px 26px 24px;box-shadow:var(--sh-sm);position:relative;overflow:hidden;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--sh-md);border-color:var(--pine-bright);}
+.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--pine),var(--leaf));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease);}
+.card:hover::before{transform:scaleX(1);}
+.card h4{font-size:19px;font-weight:700;letter-spacing:-.02em;color:var(--forest);margin-bottom:9px;}
+.card p{font-size:14px;line-height:1.6;}
+.card .kicker{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:12px;}
+.card .ask{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-style:italic;font-size:15px;color:var(--pine);line-height:1.45;}
+.card .ask::before{content:"— ";color:var(--gold);}
+
+/* why voice — liste avec ondes */
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+@media (max-width:900px){.voice-grid{grid-template-columns:1fr;gap:40px;}}
+.speak-list{display:flex;flex-direction:column;gap:0;border:1px solid var(--line-strong);border-radius:var(--r);background:var(--card);overflow:hidden;box-shadow:var(--sh-sm);}
+.speak-list div{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--forest);
+  padding:19px 24px;border-bottom:1px solid var(--line);transition:background .25s ease,padding-left .25s var(--ease);
+}
+.speak-list div:last-child{border-bottom:none;}
+.speak-list div:hover{background:var(--leaf-pale);padding-left:32px;}
+.callout{
+  background:var(--leaf-pale);border-left:4px solid var(--pine);border-radius:12px;
+  padding:22px 26px;margin-top:36px;font-size:15.5px;color:var(--pine);line-height:1.65;max-width:660px;
+}
+.callout b{font-weight:600;}
+.callout .big{font-size:19px;letter-spacing:-.02em;display:block;margin-bottom:6px;font-weight:600;}
+
+/* marquee langues */
+.lang-strip{overflow:hidden;margin:44px 0 8px;padding:20px 0;border-top:1px dashed var(--line-strong);border-bottom:1px dashed var(--line-strong);}
+.lang-marquee{display:flex;width:max-content;animation:slide 40s linear infinite;}
+.lang-strip:hover .lang-marquee{animation-play-state:paused;}
+.lang-inner{display:flex;gap:52px;padding-right:52px;font-size:clamp(22px,3vw,30px);font-weight:500;color:var(--forest);white-space:nowrap;align-items:baseline;}
+.lang-inner i{font-style:italic;color:var(--pine);}
+.lang-inner b{font-weight:400;color:var(--gold);font-size:.6em;}
+@media (prefers-reduced-motion:reduce){.lang-marquee{animation:none;flex-wrap:wrap;width:auto;}}
+
+/* inclusivité — check-list */
+.check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px;}
+@media (max-width:900px){.check-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.check-grid{grid-template-columns:1fr;}}
+.check{
+  display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--line-strong);
+  border-radius:12px;padding:17px 19px;font-size:14.5px;font-weight:500;color:var(--forest);
+  transition:transform .25s var(--ease),box-shadow .25s ease,border-color .25s ease;
+}
+.check:hover{transform:translateY(-3px);box-shadow:var(--sh-sm);border-color:var(--pine-bright);}
+.check em{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--leaf-pale);color:var(--pine);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:700;font-size:13px;}
+
+/* how it works — la boucle */
+.loop-note{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);background:var(--gold-pale);border:1px solid var(--gold);border-radius:999px;padding:9px 18px;margin-top:10px;}
+.loop-note svg{width:15px;height:15px;animation:spin 6s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step;position:relative;}
+@media (max-width:980px){.steps{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:620px){.steps{grid-template-columns:1fr;}}
+.step{
+  background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r);
+  padding:26px;position:relative;transition:transform .3s var(--ease),box-shadow .3s ease,border-color .3s ease;
+}
+.step:hover{transform:translateY(-5px);box-shadow:var(--sh-md);border-color:var(--pine-bright);}
+.step-num{
+  font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--gold-deep);letter-spacing:.1em;
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:14px;
+}
+.step-num::after{content:"";flex:1;min-width:36px;height:1px;background:var(--line-strong);}
+.step h4{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-bottom:9px;}
+.step p{font-size:14px;line-height:1.6;}
+.step.loopback{background:var(--paper);border:2px solid var(--pine);}
+.step.loopback .step-num{color:var(--pine);font-weight:700;}
+
+/* what we collect — 4 tuiles */
+.collect{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+@media (max-width:720px){.collect{grid-template-columns:1fr;}}
+.tile{
+  border-radius:18px;padding:34px 32px;position:relative;overflow:hidden;
+  border:1px solid var(--line-strong);background:var(--card);
+  transition:transform .35s var(--ease),box-shadow .35s ease;
+}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--sh-md);}
+.tile h4{font-size:clamp(24px,2.6vw,30px);font-weight:700;letter-spacing:-.03em;margin:12px 0 6px;}
+.tile .q{font-style:italic;font-weight:600;font-size:16.5px;color:var(--pine);margin-bottom:10px;}
+.tile p{font-size:14.5px;line-height:1.6;max-width:400px;}
+.tile .kicker{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);}
+.tile::after{
+  content:attr(data-glyph);position:absolute;right:18px;top:8px;
+  font-family:var(--f-display);font-size:120px;line-height:1;color:var(--leaf-pale);
+  font-style:italic;z-index:0;transition:color .35s ease,transform .5s var(--ease);
+}
+.tile:hover::after{color:var(--leaf-pale);transform:translateY(-6px) rotate(-4deg);}
+.tile > *{position:relative;z-index:1;}
+
+/* ---------- DASHBOARD (section sombre) ---------- */
+.dark{background:var(--paper);color:var(--forest);}
+.dash{
+  background:var(--paper);border:1.5px solid var(--line-strong);border-radius:22px;
+  padding:30px;box-shadow:var(--sh-lg);
+}
+.dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.dash-title{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);display:flex;align-items:center;gap:10px;}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px;}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr);}}
+.kpi{background:var(--paper);border:1px solid var(--line-strong);border-radius:14px;padding:20px;transition:transform .3s var(--ease),border-color .3s ease;}
+.kpi:hover{transform:translateY(-3px);border-color:var(--pine-bright);}
+.kpi b{font-size:clamp(26px,3vw,34px);font-weight:700;color:var(--pine);display:block;line-height:1.1;letter-spacing:-.02em;}
+.kpi span{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint);display:block;margin-top:7px;}
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+@media (max-width:820px){.dash-grid{grid-template-columns:1fr;}}
+.panel{background:var(--paper);border:1px solid var(--line-strong);border-radius:14px;padding:22px;}
+.panel h5{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px;}
+.panel-sub{font-size:14.5px;font-weight:600;color:var(--forest);margin-bottom:16px;letter-spacing:-.01em;}
+.trends-head{margin-bottom:14px;}
+.trends-head h5{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:4px;}
+.trends-head .panel-sub{margin-bottom:0;}
+.bar-row{margin-bottom:14px;}
+.bar-row:last-child{margin-bottom:0;}
+.bar-lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-dim);margin-bottom:7px;}
+.bar-lbl b{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--forest);}
+.bar{height:7px;border-radius:99px;background:rgba(22,36,26,.09);overflow:hidden;}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pine-bright),var(--leaf));transition:width 1.3s var(--ease);}
+.bar i.gold{background:linear-gradient(90deg,var(--gold),#D8B05C);}
+.trend-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;color:var(--ink-dim);border-bottom:1px dashed var(--line);}
+.trend-row:last-child{border-bottom:none;}
+.up{font-family:var(--f-mono);font-size:12px;font-weight:700;color:var(--gold-deep);}
+.trends3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media (max-width:640px){.trends3{grid-template-columns:1fr;}}
+.trend{background:var(--paper);border:1px solid var(--line-strong);border-radius:14px;padding:20px;text-align:center;}
+.trend b{font-size:26px;font-weight:700;color:var(--pine);display:block;letter-spacing:-.02em;}
+.trend span{font-family:var(--f-mono);font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);}
+.dash-answer{
+  text-align:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:clamp(17px,2.2vw,21px);color:var(--forest);
+}
+.dash-answer em{color:var(--pine);font-style:italic;font-weight:600;}
+
+/* voices → insight */
+.insight-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px;max-width:760px;margin:36px auto 0;}
+@media (max-width:640px){.insight-list{grid-template-columns:1fr;}}
+.insight-list div{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:var(--forest);font-weight:500;}
+.insight-list div::before{content:"◉";color:var(--pine-bright);font-size:11px;flex-shrink:0;}
+
+/* orgs — 3 colonnes */
+.org{background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r);padding:30px 28px;transition:transform .3s var(--ease),box-shadow .3s ease;}
+.org:hover{transform:translateY(-5px);box-shadow:var(--sh-md);}
+.org h4{font-size:20px;font-weight:700;letter-spacing:-.02em;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.org li{display:flex;gap:11px;align-items:baseline;font-size:14.5px;color:var(--ink-dim);padding:7px 0;}
+.org li::before{content:"→";color:var(--gold);font-family:var(--f-mono);flex-shrink:0;}
+
+/* continuous — compare */
+.compare{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;max-width:860px;}
+@media (max-width:760px){.compare{grid-template-columns:1fr;}}
+.cmp{border-radius:18px;padding:28px;position:relative;}
+.cmp.old{background:var(--paper);border:1px dashed var(--line-strong);}
+.cmp.new{background:var(--paper);border:2px solid var(--pine);box-shadow:var(--sh-md);}
+.cmp .kicker{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:16px;}
+.cmp.old .kicker{color:var(--ink-faint);}
+.cmp.new .kicker{color:var(--pine);font-weight:700;}
+.cmp q{display:block;font-style:italic;font-weight:500;font-size:clamp(17px,2vw,20px);line-height:1.45;margin-bottom:10px;quotes:"« " " »";}
+.cmp.old q{color:var(--ink-dim);}
+.cmp.new q{color:var(--forest);opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease);}
+.cmp.new.on q{opacity:1;transform:none;}
+.cmp.new.on q:nth-of-type(2){transition-delay:.35s;}
+.cmp.new.on q:nth-of-type(3){transition-delay:.7s;}
+
+/* promise — manifesto */
+.manifesto{max-width:780px;margin:0 auto;}
+.manifesto p{
+  font-size:clamp(19px,2.5vw,25px);line-height:1.5;color:var(--forest);
+  padding:22px 0;border-bottom:1px solid var(--line);font-weight:500;letter-spacing:-.02em;
+}
+.manifesto p:last-of-type{border-bottom:none;}
+.manifesto p b{color:var(--pine);font-weight:500;font-style:italic;}
+.manifesto .sign{
+  font-style:italic;font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.03em;
+  color:var(--pine);text-align:center;margin-top:36px;
+}
+
+/* privacy */
+.priv{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+@media (max-width:1000px){.priv{grid-template-columns:repeat(3,1fr);}}
+@media (max-width:640px){.priv{grid-template-columns:1fr;}}
+.priv .card{padding:22px 20px;}
+.priv .card h4{font-size:16px;}
+.priv .card p{font-size:13px;}
+.shield{width:34px;height:34px;border-radius:10px;background:var(--leaf-pale);color:var(--pine);display:flex;align-items:center;justify-content:center;margin-bottom:14px;font-size:15px;}
+
+/* ---------- FINAL CTA ---------- */
+.final{background:var(--paper);border-top:1px solid var(--line);padding:112px 0;position:relative;}
+.final .wrap{text-align:center;}
+.final h2{font-size:clamp(30px,4.6vw,50px);max-width:840px;margin:0 auto 20px;}
+.final .lede{margin:0 auto 36px;}
+.final .cta-row{justify-content:center;}
+.final .form-confirm{justify-content:center;max-width:420px;margin:14px auto 0;}
+.final-or{margin-top:52px;padding-top:36px;border-top:1px solid var(--line);}
+.final-or p{color:var(--forest);font-size:clamp(17px,2.2vw,21px);margin-bottom:20px;}
+.final-or p em{color:var(--pine);font-style:italic;font-weight:600;}
+
+/* ---------- footer ---------- */
+footer{background:var(--paper);color:var(--ink-dim);border-top:1px solid var(--line);padding:64px 0 28px;}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:36px;margin-bottom:44px;}
+@media (max-width:980px){.foot-top{grid-template-columns:1fr 1fr 1fr;gap:30px;}}
+@media (max-width:820px){.foot-top{grid-template-columns:1fr 1fr;gap:30px;}}
+@media (max-width:520px){.foot-top{grid-template-columns:1fr;}}
+.foot-brand .logo{color:var(--forest);margin-bottom:14px;}
+.foot-brand p{font-size:13.5px;line-height:1.7;color:var(--ink-dim);max-width:260px;}
+.foot-brand .tag{font-style:italic;font-size:16px;font-weight:600;color:var(--pine);margin-bottom:10px;}
+.foot-col h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:18px;font-weight:600;}
+.foot-col a{display:block;font-size:14px;color:var(--ink-dim);padding:6px 0;transition:color .2s ease,padding-left .25s var(--ease);}
+.foot-col a:hover{color:var(--pine);padding-left:6px;}
+.foot-bottom{border-top:1px solid var(--line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11.5px;color:var(--ink-faint);}
+.foot-bottom .tagline{color:var(--pine);font-style:italic;font-weight:600;font-size:14px;}
+.footer-lang{margin-top:18px;}
+
+@media (max-width:900px){
+  .hero{padding:56px 0 0;}
+  .hero-grid{grid-template-columns:1fr;gap:48px;}
+  .phone-wrap{justify-content:center;}
+  .phone{transform:none;}
+  .phone:hover{transform:translateY(-6px);}
+  .cta-input{max-width:none;}
+  .cta-row .btn{flex:1 1 100%;}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main"><span data-lang="fr">Aller au contenu</span><span data-lang="en" hidden>Skip to content</span></a>
+
+<!-- ================= HEADER ================= -->
+<header id="siteHeader">
+  <div class="progress" id="progressBar" aria-hidden="true"></div>
+  <div class="nav">
+    <a href="#" class="logo" aria-label="Pando — home">
+      <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="17" cy="17" r="15.5" fill="none" stroke="var(--pine)" stroke-width="1.6"/>
+        <circle cx="17" cy="17" r="4.4" fill="var(--pine)"/>
+        <circle cx="17" cy="6.5" r="2" fill="var(--gold)"/>
+        <circle cx="26.5" cy="22" r="2" fill="var(--pine-bright)"/>
+        <circle cx="8" cy="23" r="2" fill="var(--pine-bright)"/>
+        <path d="M17 8.5 V12.6 M24.8 21 L21 18.8 M9.8 21.8 L13 19" stroke="var(--pine)" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <span>pando<small data-lang="fr">l'humain dans la boucle</small><small data-lang="en" hidden>humans in the loop</small></span>
+    </a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#how-it-works"><span data-lang="fr">Comment ça marche</span><span data-lang="en" hidden>How it works</span></a>
+      <a href="#why-voice"><span data-lang="fr">Pourquoi la voix</span><span data-lang="en" hidden>Why voice</span></a>
+      <a href="#collect"><span data-lang="fr">Ce qu'on recueille</span><span data-lang="en" hidden>What we collect</span></a>
+      <a href="#use-cases"><span data-lang="fr">Cas d'usage</span><span data-lang="en" hidden>Use cases</span></a>
+      <a href="#dashboard"><span data-lang="fr">Tableau de bord</span><span data-lang="en" hidden>Dashboard</span></a>
+      <a href="#privacy"><span data-lang="fr">Confidentialité</span><span data-lang="en" hidden>Privacy</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button aria-pressed="true" data-lang-btn="fr">FR</button>
+        <button aria-pressed="false" data-lang-btn="en">EN</button>
+      </div>
+      <a href="#demo" class="btn"><span data-lang="fr">Réserver une démo</span><span data-lang="en" hidden>Book a Demo</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="lang mobile-lang" role="group" aria-label="Langue / Language" style="margin:10px 0;">
+      <button aria-pressed="true" data-lang-btn="fr">FR</button>
+      <button aria-pressed="false" data-lang-btn="en">EN</button>
+    </div>
+    <a href="#how-it-works"><span data-lang="fr">Comment ça marche</span><span data-lang="en" hidden>How it works</span></a>
+    <a href="#why-voice"><span data-lang="fr">Pourquoi la voix</span><span data-lang="en" hidden>Why voice</span></a>
+    <a href="#collect"><span data-lang="fr">Ce qu'on recueille</span><span data-lang="en" hidden>What we collect</span></a>
+    <a href="#use-cases"><span data-lang="fr">Cas d'usage</span><span data-lang="en" hidden>Use cases</span></a>
+    <a href="#dashboard"><span data-lang="fr">Tableau de bord</span><span data-lang="en" hidden>Dashboard</span></a>
+    <a href="#privacy"><span data-lang="fr">Confidentialité</span><span data-lang="en" hidden>Privacy</span></a>
+    <a href="#demo" class="btn" style="margin-top:14px;justify-content:center;"><span data-lang="fr">Réserver une démo</span><span data-lang="en" hidden>Book a Demo</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= 01 · HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <!-- le réseau racinaire : des voix qui convergent -->
+  <svg class="grove" id="grove" viewBox="0 0 640 640" aria-hidden="true">
+    <path d="M320,320 C260,260 200,240 130,210"/>
+    <path d="M320,320 C380,250 430,220 500,180"/>
+    <path d="M320,320 C250,360 190,400 120,440"/>
+    <path d="M320,320 C400,370 460,410 530,430"/>
+    <path d="M320,320 C310,230 320,160 340,90"/>
+    <path d="M320,320 C330,410 320,480 300,550"/>
+    <path d="M130,210 C110,170 105,140 96,100"/>
+    <path d="M500,180 C530,150 550,130 575,105"/>
+    <path d="M120,440 C90,470 80,495 65,530"/>
+    <path d="M530,430 C560,455 575,478 592,510"/>
+    <circle class="g-center" cx="320" cy="320" r="10"/>
+    <circle cx="130" cy="210" r="6" style="animation-delay:.3s"/>
+    <circle cx="500" cy="180" r="6" style="animation-delay:.45s"/>
+    <circle cx="120" cy="440" r="6" style="animation-delay:.6s"/>
+    <circle cx="530" cy="430" r="6" style="animation-delay:.75s"/>
+    <circle cx="340" cy="90"  r="6" style="animation-delay:.9s"/>
+    <circle cx="300" cy="550" r="6" style="animation-delay:1.05s"/>
+    <circle cx="96"  cy="100" r="4.5" style="animation-delay:1.2s"/>
+    <circle cx="575" cy="105" r="4.5" style="animation-delay:1.3s"/>
+    <circle cx="65"  cy="530" r="4.5" style="animation-delay:1.4s"/>
+    <circle cx="592" cy="510" r="4.5" style="animation-delay:1.5s"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow" style="animation:wordIn .8s var(--ease) .1s both;"><span class="num">01</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span data-lang="fr">Écoute continue par la voix</span><span data-lang="en" hidden>Continuous listening, by voice</span></p>
+        <h1 id="hero-title">
+          <span data-lang="fr">
+            <span class="word" style="animation-delay:.15s">Gardez</span>
+            <span class="word" style="animation-delay:.25s">l'humain</span><br>
+            <span class="word" style="animation-delay:.35s">dans</span>
+            <span class="word underlined" style="animation-delay:.45s">la&nbsp;boucle.<svg viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4,17 C70,7 180,5 296,13"/></svg></span>
+          </span>
+          <span data-lang="en" hidden>
+            <span class="word" style="animation-delay:.15s">Keep</span>
+            <span class="word" style="animation-delay:.25s">humans</span><br>
+            <span class="word" style="animation-delay:.35s">in</span>
+            <span class="word underlined" style="animation-delay:.45s">the&nbsp;loop.<svg viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4,17 C70,7 180,5 296,13"/></svg></span>
+          </span>
+        </h1>
+        <p class="hero-sub" style="animation:wordIn .8s var(--ease) .7s both;">
+          <span data-lang="fr">La façon la plus intelligente de collecter en continu ce que pensent les gens.</span>
+          <span data-lang="en" hidden>The smarter way to continuously collect what people think.</span>
+        </p>
+        <p class="lede" style="animation:wordIn .8s var(--ease) .82s both;">
+          <span data-lang="fr">Pando utilise des conversations vocales naturelles pour recueillir ce que pensent les gens — et les transforme en informations vivantes que vous pouvez suivre et exploiter.</span>
+          <span data-lang="en" hidden>Pando uses natural voice conversations to collect what people think — and turns them into live insights you can monitor and act on.</span>
+        </p>
+        <p class="hero-strong" style="animation:wordIn .8s var(--ease) .94s both;">
+          <span data-lang="fr">Pas de longs sondages. Pas de formulaires compliqués. Pas de barrière de langue. Juste une conversation.</span>
+          <span data-lang="en" hidden>No long surveys. No complicated forms. No language barriers. Just a conversation.</span>
+        </p>
+        <form class="cta-row" id="heroForm" data-source="Hero" style="animation:wordIn .8s var(--ease) 1.06s both;">
+          <label class="sr-only" for="hero-email"><span data-lang="fr">Email professionnel</span><span data-lang="en" hidden>Professional email</span></label>
+          <input id="hero-email" class="cta-input" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="vous@entreprise.com" data-ph-fr="vous@entreprise.com" data-ph-en="you@company.com">
+          <button class="btn" type="submit"><span data-lang="fr">Réserver une démo</span><span data-lang="en" hidden>Book a Demo</span></button>
+        </form>
+        <p class="form-confirm" id="heroConfirm">✓ <span data-lang="fr">Merci — votre demande a bien été envoyée.</span><span data-lang="en" hidden>Thanks — your request has been sent.</span></p>
+        <p class="cta-micro" style="animation:wordIn .8s var(--ease) 1.18s both;">
+          <span data-lang="fr">Démonstration de 15 min · Sans engagement · Consentement d'abord</span>
+          <span data-lang="en" hidden>15-minute demonstration · No commitment · Consent-first</span>
+        </p>
+      </div>
+
+      <!-- conversation en direct : téléphone -->
+      <div class="phone-wrap" style="animation:wordIn 1s var(--ease) .6s both;">
+        <div class="phone" aria-label="Exemple de conversation vocale avec Pando">
+          <span class="phone-btn-l" aria-hidden="true"></span>
+          <span class="phone-island" aria-hidden="true"></span>
+          <div class="phone-screen">
+            <div class="phone-status" aria-hidden="true">
+              <span>09:41</span>
+              <span class="ph-icons">
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7.5" width="2.8" height="4.5" rx="1"/><rect x="4.4" y="5" width="2.8" height="7" rx="1"/><rect x="8.8" y="2.5" width="2.8" height="9.5" rx="1"/><rect x="13.2" y="0" width="2.8" height="12" rx="1"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1.5 4.2a9.2 9.2 0 0 1 13 0"/><path d="M4.1 6.9a5.6 5.6 0 0 1 7.8 0"/><circle cx="8" cy="9.9" r="1.3" fill="currentColor" stroke="none"/></svg>
+                <svg width="22" height="12" viewBox="0 0 22 12"><rect x="0.5" y="0.8" width="17" height="10.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.1"/><rect x="2.4" y="2.7" width="11.5" height="6.6" rx="1.6" fill="currentColor"/><rect x="19" y="3.8" width="2.4" height="4.4" rx="1.2" fill="currentColor"/></svg>
+              </span>
+            </div>
+            <div class="phone-callhead">
+              <span class="ph-avatar" aria-hidden="true">
+                <svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="13.5" fill="none" stroke="#F6F3EA" stroke-width="1.8"/><circle cx="17" cy="17" r="4" fill="#F6F3EA"/><circle cx="17" cy="7.5" r="1.8" fill="#E9D9AC"/><circle cx="25.5" cy="21.5" r="1.8" fill="#CDE0B8"/><circle cx="8.5" cy="22" r="1.8" fill="#CDE0B8"/></svg>
+              </span>
+              <span class="ph-id">
+                <b>Pando</b>
+                <span class="call-live"><span class="dot-live"></span><span data-lang="fr">En écoute</span><span data-lang="en" hidden>Listening</span>&nbsp;·&nbsp;<span id="callTimer">00:00</span></span>
+              </span>
+              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="phone-chat">
+              <div id="demoFlow">
+                <div class="bubble them" data-step><span data-lang="fr">Bonjour ! Comment avez-vous trouvé votre visite aujourd'hui ?</span><span data-lang="en" hidden>Hi! How was your visit today?</span></div>
+                <div class="bubble me" data-step><span data-lang="fr">Très agréable — mais l'attente à l'entrée était trop longue.</span><span data-lang="en" hidden>Really nice — but the wait at the entrance was too long.</span><span class="wave light" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <div class="bubble them" data-step><span data-lang="fr">Merci ! Qu'est-ce qui vous a le plus plu ?</span><span data-lang="en" hidden>Thanks! What did you enjoy most?</span></div>
+                <div class="bubble me" data-step><span data-lang="fr">L'accueil de l'équipe, vraiment chaleureux.</span><span data-lang="en" hidden>The team's welcome — genuinely warm.</span><span class="wave light" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+                <div class="call-tags" data-step>
+                  <span class="dtag green"><span data-lang="fr">Opinion · positive</span><span data-lang="en" hidden>Opinion · positive</span></span>
+                  <span class="dtag"><span data-lang="fr">Préoccupation · attente</span><span data-lang="en" hidden>Concern · waiting time</span></span>
+                  <span class="dtag green"><span data-lang="fr">Intérêt · accueil</span><span data-lang="en" hidden>Interest · welcome</span></span>
+                </div>
+              </div>
+              <div class="typing" id="typing" hidden><b></b><b></b><b></b></div>
+            </div>
+            <div class="phone-controls" aria-hidden="true">
+              <span class="pc-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg></span>
+              <span class="pc-btn end"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9.5c-3 0-5.8.65-8.2 1.9-.55.3-.9.87-.9 1.5v2c0 .78.68 1.4 1.46 1.32l3.3-.36c.63-.07 1.13-.55 1.24-1.17l.26-1.5c.9-.23 1.85-.36 2.84-.36s1.94.13 2.84.36l.26 1.5c.11.62.61 1.1 1.24 1.17l3.3.36c.78.08 1.46-.54 1.46-1.32v-2c0-.63-.35-1.2-.9-1.5C17.8 10.15 15 9.5 12 9.5z"/></svg></span>
+              <span class="pc-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18 6.3a8.2 8.2 0 0 1 0 11.4"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- bandeau -->
+  <div class="strip" aria-hidden="true">
+    <div class="marquee">
+      <div class="marquee-inner">
+        <span>Voice-first</span><b>◆</b><span>Multilingual</span><b>◆</b><span>Continuous</span><b>◆</b><span>Inclusive</span><b>◆</b>
+        <span>Voice-first</span><b>◆</b><span>Multilingual</span><b>◆</b><span>Continuous</span><b>◆</b><span>Inclusive</span><b>◆</b>
+      </div>
+      <div class="marquee-inner">
+        <span>Voice-first</span><b>◆</b><span>Multilingual</span><b>◆</b><span>Continuous</span><b>◆</b><span>Inclusive</span><b>◆</b>
+        <span>Voice-first</span><b>◆</b><span>Multilingual</span><b>◆</b><span>Continuous</span><b>◆</b><span>Inclusive</span><b>◆</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 · THE BIG IDEA ================= -->
+<section class="sec" id="big-idea" aria-labelledby="bigidea-title">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <p class="eyebrow"><span class="num">02</span><span data-lang="fr">La grande idée</span><span data-lang="en" hidden>The big idea</span></p>
+    </div>
+    <h2 id="bigidea-title" class="statement rv d1">
+      <span data-lang="fr">On demande aux gens ce qu'ils pensent.<br>On devrait les <span class="hl">écouter en continu</span>.</span>
+      <span data-lang="en" hidden>We ask people what they think.<br>We should <span class="hl">listen continuously</span>.</span>
+    </h2>
+    <p class="lede rv d2" style="margin:34px auto 0;text-align:center;">
+      <span data-lang="fr">Les sondages traditionnels donnent des instantanés. Mais les avis ne restent pas figés : ce que vos clients aiment, ce qui les frustre, ce qui compte pour les citoyens peut changer chaque jour. Pando rend l'écoute continue. Au lieu de demander un énième formulaire, Pando engage simplement une conversation.</span>
+      <span data-lang="en" hidden>Traditional surveys give organizations snapshots. But people's opinions don't stand still: what customers like, what frustrates them, what citizens care about can change every day. Pando makes listening continuous. Instead of asking people to fill out another form, Pando simply starts a conversation.</span>
+    </p>
+    <p class="statement rv d3" style="margin-top:34px;font-size:clamp(20px,2.6vw,26px);">
+      <span data-lang="fr">Les gens parlent. Pando écoute. <em>Votre compréhension ne cesse d'évoluer.</em></span>
+      <span data-lang="en" hidden>People speak. Pando listens. <em>Your understanding keeps evolving.</em></span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 03 · THE PROBLEM ================= -->
+<section class="sec" id="problem" aria-labelledby="problem-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">03</span><span data-lang="fr">Le problème</span><span data-lang="en" hidden>The problem</span></p>
+      <h2 id="problem-title"><span data-lang="fr">Le feedback ne devrait pas ressembler à de la <em>paperasse</em>.</span><span data-lang="en" hidden>Feedback shouldn't feel like <em>paperwork</em>.</span></h2>
+      <p class="lede"><span data-lang="fr">Le feedback traditionnel crée des frictions inutiles.</span><span data-lang="en" hidden>Traditional feedback creates unnecessary friction.</span></p>
+    </div>
+    <div class="grid g3">
+      <div class="card rv"><span class="kicker"><span data-lang="fr">Friction 1</span><span data-lang="en" hidden>Friction 1</span></span>
+        <h4><span data-lang="fr">À sens unique</span><span data-lang="en" hidden>One-way</span></h4>
+        <p><span data-lang="fr">Les gens répondent à des questions prédéfinies au lieu d'exprimer ce qui compte vraiment pour eux.</span><span data-lang="en" hidden>People answer predefined questions instead of expressing what really matters to them.</span></p></div>
+      <div class="card rv d1"><span class="kicker"><span data-lang="fr">Friction 2</span><span data-lang="en" hidden>Friction 2</span></span>
+        <h4><span data-lang="fr">Ponctuel</span><span data-lang="en" hidden>Occasional</span></h4>
+        <p><span data-lang="fr">Un sondage tous les quelques mois ne peut pas dire ce que les gens pensent aujourd'hui.</span><span data-lang="en" hidden>A survey every few months cannot tell you what people think today.</span></p></div>
+      <div class="card rv d2"><span class="kicker"><span data-lang="fr">Friction 3</span><span data-lang="en" hidden>Friction 3</span></span>
+        <h4><span data-lang="fr">Chronophage</span><span data-lang="en" hidden>Time-consuming</span></h4>
+        <p><span data-lang="fr">Les longs questionnaires découragent la participation.</span><span data-lang="en" hidden>Long questionnaires discourage participation.</span></p></div>
+      <div class="card rv d3"><span class="kicker"><span data-lang="fr">Friction 4</span><span data-lang="en" hidden>Friction 4</span></span>
+        <h4><span data-lang="fr">Difficile d'accès</span><span data-lang="en" hidden>Difficult to access</span></h4>
+        <p><span data-lang="fr">Taper, remplir des formulaires, naviguer des interfaces compliquées — tout ça peut exclure des personnes.</span><span data-lang="en" hidden>Typing, forms and complicated interfaces can exclude people.</span></p></div>
+      <div class="card rv d4"><span class="kicker"><span data-lang="fr">Friction 5</span><span data-lang="en" hidden>Friction 5</span></span>
+        <h4><span data-lang="fr">Limité par la langue</span><span data-lang="en" hidden>Limited by language</span></h4>
+        <p><span data-lang="fr">On peut avoir un avis sans se sentir à l'aise de l'exprimer dans la langue du sondage.</span><span data-lang="en" hidden>People may have an opinion but not feel comfortable expressing it in the language of the survey.</span></p></div>
+      <div class="card rv d5" style="background:var(--leaf-pale);border-color:var(--pine);display:flex;flex-direction:column;justify-content:center;">
+        <h4 style="font-size:clamp(20px,2.2vw,24px);color:var(--pine);"><span data-lang="fr">Pando supprime la friction.</span><span data-lang="en" hidden>Pando removes the friction.</span></h4>
+        <p style="font-family:var(--f-display);font-style:italic;font-size:18px;color:var(--pine);"><span data-lang="fr">Il suffit de parler.</span><span data-lang="en" hidden>Just talk.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 · WHY VOICE ================= -->
+<section class="sec" id="why-voice" aria-labelledby="whyvoice-title">
+  <div class="wrap">
+    <div class="voice-grid">
+      <div class="rv-l">
+        <p class="eyebrow"><span class="num">04</span><span data-lang="fr">Pourquoi la voix ?</span><span data-lang="en" hidden>Why voice?</span></p>
+        <h2 id="whyvoice-title"><span data-lang="fr">Parler est naturel.<br><em>Les formulaires, non.</em></span><span data-lang="en" hidden>Talking is natural.<br><em>Forms aren't.</em></span></h2>
+        <p class="lede"><span data-lang="fr">Les gens ne pensent pas en cases à cocher. La voix leur laisse la liberté de s'exprimer avec leurs propres mots, sans naviguer dans une interface compliquée.</span><span data-lang="en" hidden>People don't naturally think in checkboxes. Voice gives them the freedom to express themselves in their own words, without navigating a complicated interface.</span></p>
+        <div class="callout rv d2">
+          <span class="big"><span data-lang="fr">Moins d'effort. Plus d'expression.</span><span data-lang="en" hidden>Less effort. More expression.</span></span>
+          <span data-lang="fr">Une conversation naturelle capture des nuances qu'une note ou une case à cocher ne révélera jamais.</span>
+          <span data-lang="en" hidden>A natural conversation can capture nuances that a simple rating or checkbox may never reveal.</span>
+        </div>
+        <div class="callout rv d3" style="background:var(--gold-pale);border-color:var(--gold);color:var(--gold-deep);">
+          <span class="big" style="color:var(--gold-deep);"><span data-lang="fr">La meilleure UX, c'est souvent l'absence d'UX.</span><span data-lang="en" hidden>The simplest UX is often no UX.</span></span>
+          <span data-lang="fr">Décrochez le téléphone. Parlez. Partagez votre expérience. C'est tout.</span>
+          <span data-lang="en" hidden>Pick up the phone. Start talking. Share your experience. That's it.</span>
+        </div>
+      </div>
+      <div class="rv-r">
+        <div class="speak-list">
+          <div class="rv d1"><span data-lang="fr">Ils expliquent.</span><span data-lang="en" hidden>They explain.</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <div class="rv d2"><span data-lang="fr">Ils donnent des exemples.</span><span data-lang="en" hidden>They give examples.</span><span class="wave gold" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <div class="rv d3"><span data-lang="fr">Ils ajoutent du contexte.</span><span data-lang="en" hidden>They add context.</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <div class="rv d4"><span data-lang="fr">Ils changent de direction.</span><span data-lang="en" hidden>They change direction.</span><span class="wave gold" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <div class="rv d5"><span data-lang="fr">Ils disent ce qu'ils pensent <em style="color:var(--pine)">vraiment</em>.</span><span data-lang="en" hidden>They tell you what they <em style="color:var(--pine)">really</em> mean.</span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 · VOICE + LANGUAGE ================= -->
+<section class="sec" id="language" aria-labelledby="lang-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">05</span><span data-lang="fr">Voix + langue</span><span data-lang="en" hidden>Voice + language</span></p>
+      <h2 id="lang-title"><span data-lang="fr">Exprimez-vous. <em>Dans votre langue.</em></span><span data-lang="en" hidden>Speak your mind. <em>In your own language.</em></span></h2>
+      <p class="lede"><span data-lang="fr">Personne ne devrait avoir besoin de parler une langue en particulier pour participer. Pando échange avec chacun dans la langue de son choix.</span><span data-lang="en" hidden>People should not need to speak a particular language to participate. Pando can engage people in their preferred language.</span></p>
+    </div>
+  </div>
+  <div class="lang-strip rv" aria-hidden="true">
+    <div class="lang-marquee">
+      <div class="lang-inner"><span>Bonjour</span><b>·</b><i>Hello</i><b>·</b><span>Hola</span><b>·</b><i>مرحبا</i><b>·</b><span>你好</span><b>·</b><i>Ciao</i><b>·</b><span>Hallo</span><b>·</b><i>こんにちは</i><b>·</b><span>Olá</span><b>·</b><i>Merhaba</i><b>·</b><span>Здравствуйте</span><b>·</b><i>안녕하세요</i><b>·</b></div>
+      <div class="lang-inner"><span>Bonjour</span><b>·</b><i>Hello</i><b>·</b><span>Hola</span><b>·</b><i>مرحبا</i><b>·</b><span>你好</span><b>·</b><i>Ciao</i><b>·</b><span>Hallo</span><b>·</b><i>こんにちは</i><b>·</b><span>Olá</span><b>·</b><i>Merhaba</i><b>·</b><span>Здравствуйте</span><b>·</b><i>안녕하세요</i><b>·</b></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="grid g4" style="margin-top:44px;">
+      <div class="card rv"><h4><span data-lang="fr">Clients internationaux</span><span data-lang="en" hidden>International customers</span></h4><p><span data-lang="fr">Partagent leur expérience sans avoir à changer de langue.</span><span data-lang="en" hidden>Share their experience without having to switch languages.</span></p></div>
+      <div class="card rv d1"><h4><span data-lang="fr">Non-natifs</span><span data-lang="en" hidden>Non-native speakers</span></h4><p><span data-lang="fr">S'expriment naturellement, sans gêne.</span><span data-lang="en" hidden>Express themselves naturally and comfortably.</span></p></div>
+      <div class="card rv d2"><h4><span data-lang="fr">Touristes & visiteurs</span><span data-lang="en" hidden>Tourists and visitors</span></h4><p><span data-lang="fr">Donnent leur avis sur des lieux et expériences dans la langue qu'ils parlent.</span><span data-lang="en" hidden>Give feedback about places and experiences in the language they speak.</span></p></div>
+      <div class="card rv d3"><h4><span data-lang="fr">Communautés multilingues</span><span data-lang="en" hidden>Multilingual communities</span></h4><p><span data-lang="fr">Participent sans système de feedback séparé pour chaque langue.</span><span data-lang="en" hidden>Participate without separate feedback systems for every language.</span></p></div>
+    </div>
+    <p class="callout rv d2">
+      <span class="big"><span data-lang="fr">Aucune barrière de langue. Aucun formulaire. Juste parler.</span><span data-lang="en" hidden>No language barrier. No form to fill. Just talk.</span></span>
+      <span data-lang="fr">Une même conversation peut réunir plusieurs langues — et donner une seule image claire de ce que pensent les gens.</span>
+      <span data-lang="en" hidden>One conversation can bring together many languages — and one clear picture of what people think.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 06 · INCLUSIVITY ================= -->
+<section class="sec" id="inclusivity" aria-labelledby="incl-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">06</span><span data-lang="fr">Inclusivité</span><span data-lang="en" hidden>Inclusivity</span></p>
+      <h2 id="incl-title"><span data-lang="fr">Si tout le monde peut parler,<br><em>tout le monde peut participer.</em></span><span data-lang="en" hidden>If everyone can speak,<br><em>everyone can participate.</em></span></h2>
+      <p class="lede"><span data-lang="fr">La participation ne devrait pas dépendre de la capacité à taper vite, à naviguer dans une appli, à comprendre un questionnaire complexe ou à parler la langue choisie par l'organisation. La voix rend la participation plus simple, et peut inclure :</span><span data-lang="en" hidden>Participation should not depend on someone's ability to type quickly, navigate an app, understand a complex questionnaire, or speak the language chosen by the organization. Voice makes participation simpler. It can help include:</span></p>
+    </div>
+    <div class="check-grid">
+      <div class="check rv"><em>✓</em><span data-lang="fr">Les personnes âgées</span><span data-lang="en" hidden>Older people</span></div>
+      <div class="check rv d1"><em>✓</em><span data-lang="fr">Les personnes peu à l'aise avec le numérique</span><span data-lang="en" hidden>People with limited digital skills</span></div>
+      <div class="check rv d2"><em>✓</em><span data-lang="fr">Les personnes en situation de handicap</span><span data-lang="en" hidden>People with disabilities</span></div>
+      <div class="check rv d3"><em>✓</em><span data-lang="fr">Les visiteurs internationaux</span><span data-lang="en" hidden>International visitors</span></div>
+      <div class="check rv d4"><em>✓</em><span data-lang="fr">Les non-natifs de la langue</span><span data-lang="en" hidden>Non-native speakers</span></div>
+      <div class="check rv d5"><em>✓</em><span data-lang="fr">Ceux qui préfèrent simplement parler</span><span data-lang="en" hidden>People who simply prefer speaking to typing</span></div>
+    </div>
+    <p class="callout rv d3">
+      <span data-lang="fr">Pando permet à plus de personnes d'être entendues. Parce que garder l'humain dans la boucle, <b>c'est garder tout le monde dans la boucle.</b></span>
+      <span data-lang="en" hidden>Pando makes it easier for more people to be heard. Because keeping humans in the loop <b>means keeping everyone in the loop.</b></span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 07 · HOW PANDO WORKS ================= -->
+<section class="sec" id="how-it-works" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <p class="eyebrow"><span class="num">07</span><span data-lang="fr">Comment ça marche</span><span data-lang="en" hidden>How Pando works</span></p>
+      <h2 id="how-title"><span data-lang="fr">Demander. Écouter. Comprendre.<br>Suivre. Agir. <em>Recommencer.</em></span><span data-lang="en" hidden>Ask. Listen. Understand.<br>Monitor. Act. <em>Repeat.</em></span></h2>
+      <span class="loop-note rv d2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg>
+        <span data-lang="fr">Pas un sondage — une boucle d'écoute continue</span><span data-lang="en" hidden>Not a survey — a continuous listening loop</span>
+      </span>
+    </div>
+    <div class="steps">
+      <div class="step rv"><span class="step-num">01 — ASK</span>
+        <h4><span data-lang="fr">Demander</span><span data-lang="en" hidden>Ask</span></h4>
+        <p><span data-lang="fr">Pando engage une conversation simple avec vos clients ou citoyens. Les questions peuvent être prédéfinies ou adaptées en cours de conversation.</span><span data-lang="en" hidden>Pando starts a simple conversation with your customers or citizens. Questions can be predefined or adapted during the conversation.</span></p></div>
+      <div class="step rv d1"><span class="step-num">02 — LISTEN</span>
+        <h4><span data-lang="fr">Écouter</span><span data-lang="en" hidden>Listen</span></h4>
+        <p><span data-lang="fr">Les gens répondent naturellement par la voix, avec leurs propres mots. Pando capture la substance de ce qu'ils disent — pas juste un score.</span><span data-lang="en" hidden>People answer naturally by voice, in their own words. Pando captures the substance of what they say — not just a score.</span></p></div>
+      <div class="step rv d2"><span class="step-num">03 — UNDERSTAND</span>
+        <h4><span data-lang="fr">Comprendre</span><span data-lang="en" hidden>Understand</span></h4>
+        <p><span data-lang="fr">Pando identifie les opinions, intérêts, préoccupations et préférences qui émergent des conversations.</span><span data-lang="en" hidden>Pando identifies the opinions, interests, concerns and preferences emerging from conversations.</span></p></div>
+      <div class="step rv d3"><span class="step-num">04 — MONITOR</span>
+        <h4><span data-lang="fr">Suivre</span><span data-lang="en" hidden>Monitor</span></h4>
+        <p><span data-lang="fr">Visualisez ce que disent les gens sur un tableau de bord en direct : tendances, sujets émergents, sentiment, participation, évolutions dans le temps.</span><span data-lang="en" hidden>See what people are saying through a live dashboard. Follow trends, emerging topics, sentiment, participation and changes over time.</span></p></div>
+      <div class="step rv d4"><span class="step-num">05 — ACT</span>
+        <h4><span data-lang="fr">Agir</span><span data-lang="en" hidden>Act</span></h4>
+        <p><span data-lang="fr">Transformez ce que vous entendez en décisions et en améliorations. Comprenez ce qui compte le plus pour les personnes que vous servez.</span><span data-lang="en" hidden>Turn what you hear into decisions and improvements. Understand what matters most to the people you serve.</span></p></div>
+      <div class="step loopback rv d5"><span class="step-num">06 — ASK AGAIN ↻</span>
+        <h4><span data-lang="fr">Demander à nouveau</span><span data-lang="en" hidden>Ask Again</span></h4>
+        <p><span data-lang="fr">N'attendez pas le prochain sondage. La conversation continue, et votre compréhension se met à jour en permanence.</span><span data-lang="en" hidden>Don't wait for the next survey. Keep the conversation going and continuously update your understanding.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 · WHAT PANDO COLLECTS ================= -->
+<section class="sec" id="collect" aria-labelledby="collect-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">08</span><span data-lang="fr">Ce que Pando recueille</span><span data-lang="en" hidden>What Pando collects</span></p>
+      <h2 id="collect-title"><span data-lang="fr">Quatre choses que les gens vous disent <em>chaque jour</em>.</span><span data-lang="en" hidden>Four things people tell you <em>every day</em>.</span></h2>
+    </div>
+    <div class="collect">
+      <div class="tile rv" data-glyph="?">
+        <span class="kicker">Opinions</span>
+        <h4><span data-lang="fr">Opinions</span><span data-lang="en" hidden>Opinions</span></h4>
+        <p class="q"><span data-lang="fr">Qu'est-ce que les gens pensent ?</span><span data-lang="en" hidden>What do people think?</span></p>
+        <p><span data-lang="fr">Comprenez ce que les gens ressentent à propos d'un produit, d'un service, d'un lieu, d'une expérience ou d'une idée.</span><span data-lang="en" hidden>Understand how people feel about a product, service, place, experience or idea.</span></p>
+      </div>
+      <div class="tile rv d1" data-glyph="♥">
+        <span class="kicker"><span data-lang="fr">Intérêts</span><span data-lang="en" hidden>Interests</span></span>
+        <h4><span data-lang="fr">Intérêts</span><span data-lang="en" hidden>Interests</span></h4>
+        <p class="q"><span data-lang="fr">Qu'est-ce qui compte pour eux ?</span><span data-lang="en" hidden>What matters to them?</span></p>
+        <p><span data-lang="fr">Découvrez ce que les gens ont envie d'explorer, ce qui les attire, ce qu'ils voudraient voir davantage.</span><span data-lang="en" hidden>Discover what people care about, want to explore, or would like to see more of.</span></p>
+      </div>
+      <div class="tile rv d2" data-glyph="!">
+        <span class="kicker"><span data-lang="fr">Préoccupations</span><span data-lang="en" hidden>Concerns</span></span>
+        <h4><span data-lang="fr">Préoccupations</span><span data-lang="en" hidden>Concerns</span></h4>
+        <p class="q"><span data-lang="fr">Qu'est-ce qui demande attention ?</span><span data-lang="en" hidden>What needs attention?</span></p>
+        <p><span data-lang="fr">Identifiez les frustrations, les problèmes, les obstacles et les besoins non satisfaits.</span><span data-lang="en" hidden>Identify frustrations, problems, barriers and unmet needs.</span></p>
+      </div>
+      <div class="tile rv d3" data-glyph="✓">
+        <span class="kicker">Votes</span>
+        <h4><span data-lang="fr">Votes</span><span data-lang="en" hidden>Votes</span></h4>
+        <p class="q"><span data-lang="fr">Qu'est-ce que les gens préfèrent ?</span><span data-lang="en" hidden>What do people prefer?</span></p>
+        <p><span data-lang="fr">Demandez aux gens de choisir entre des idées, des options, des priorités ou des propositions.</span><span data-lang="en" hidden>Ask people to choose between ideas, options, priorities or proposals.</span></p>
+      </div>
+    </div>
+    <p class="statement rv d2" style="margin-top:52px;font-size:clamp(19px,2.4vw,25px);">
+      <span data-lang="fr">Ensemble, ces voix dessinent une image <em>continuellement à jour</em> de ce qui compte pour les gens.</span>
+      <span data-lang="en" hidden>Together, these voices create a <em>continuously updated</em> picture of what people care about.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 09 · LIVE DASHBOARD (sombre) ================= -->
+<section class="sec dark" id="dashboard" aria-labelledby="dash-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">09</span><span data-lang="fr">Tableau de bord en direct</span><span data-lang="en" hidden>Live dashboard</span></p>
+      <h2 id="dash-title"><span data-lang="fr">La voix de vos publics.<br><em>En direct, sur votre tableau de bord.</em></span><span data-lang="en" hidden>Your people's voice.<br><em>Live on your dashboard.</em></span></h2>
+      <p class="lede"><span data-lang="fr">Pando ne vous laisse pas avec des milliers de conversations à lire. Il les transforme en une vue claire et continuellement mise à jour de ce que disent les gens.</span><span data-lang="en" hidden>Pando doesn't leave you with thousands of conversations to read. It turns them into a clear, continuously updated view of what people are saying.</span></p>
+    </div>
+
+    <div class="dash rv d1">
+      <div class="dash-top">
+        <span class="dash-title"><span class="dot-live"></span> Pando — <span data-lang="fr">Vue d'ensemble</span><span data-lang="en" hidden>Overview</span></span>
+        <span class="wave light" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b data-count="1284">0</b><span>Conversations</span></div>
+        <div class="kpi"><b data-count="847">0</b><span>Participants</span></div>
+        <div class="kpi"><b data-count="4932">0</b><span data-lang="fr">Opinions recueillies</span><span data-lang="en" hidden>Opinions collected</span></div>
+        <div class="kpi"><b data-count="68" data-suffix="%">0%</b><span data-lang="fr">Taux de participation</span><span data-lang="en" hidden>Participation rate</span></div>
+      </div>
+      <div class="dash-grid">
+        <div class="panel">
+          <h5><span data-lang="fr">Ce que les gens pensent</span><span data-lang="en" hidden>What people think</span></h5>
+          <p class="panel-sub"><span data-lang="fr">Opinion globale</span><span data-lang="en" hidden>Overall opinion</span></p>
+          <div class="bar-row"><div class="bar-lbl"><span data-lang="fr">Positif</span><span data-lang="en" hidden>Positive</span><b>68%</b></div><div class="bar"><i data-w="68"></i></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span data-lang="fr">Neutre</span><span data-lang="en" hidden>Neutral</span><b>21%</b></div><div class="bar"><i data-w="21"></i></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span data-lang="fr">Négatif</span><span data-lang="en" hidden>Negative</span><b>11%</b></div><div class="bar"><i class="gold" data-w="11"></i></div></div>
+        </div>
+        <div class="panel">
+          <h5><span data-lang="fr">Ce qui les intéresse</span><span data-lang="en" hidden>What people care about</span></h5>
+          <p class="panel-sub"><span data-lang="fr">Principaux intérêts</span><span data-lang="en" hidden>Top interests</span></p>
+          <div class="bar-row"><div class="bar-lbl"><span data-lang="fr">01 — Accessibilité</span><span data-lang="en" hidden>01 — Accessibility</span><b>72%</b></div><div class="bar"><i data-w="72"></i></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span data-lang="fr">02 — Prix</span><span data-lang="en" hidden>02 — Price</span><b>64%</b></div><div class="bar"><i data-w="64"></i></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span data-lang="fr">03 — Qualité</span><span data-lang="en" hidden>03 — Quality</span><b>61%</b></div><div class="bar"><i data-w="61"></i></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span data-lang="fr">04 — Durabilité</span><span data-lang="en" hidden>04 — Sustainability</span><b>53%</b></div><div class="bar"><i data-w="53"></i></div></div>
+        </div>
+        <div class="panel">
+          <h5><span data-lang="fr">Ce qui les préoccupe</span><span data-lang="en" hidden>What concerns them</span></h5>
+          <p class="panel-sub"><span data-lang="fr">Préoccupations émergentes</span><span data-lang="en" hidden>Emerging concerns</span></p>
+          <div class="trend-row"><span data-lang="fr">Temps d'attente</span><span data-lang="en" hidden>Waiting time</span><span class="up">↑ 18%</span></div>
+          <div class="trend-row"><span data-lang="fr">Accessibilité</span><span data-lang="en" hidden>Accessibility</span><span class="up">↑ 14%</span></div>
+          <div class="trend-row"><span data-lang="fr">Tarification</span><span data-lang="en" hidden>Pricing</span><span class="up">↑ 11%</span></div>
+        </div>
+        <div class="panel">
+          <h5><span data-lang="fr">Ce qu'ils préfèrent</span><span data-lang="en" hidden>What they prefer</span></h5>
+          <p class="panel-sub"><span data-lang="fr">Quelle option prioriser ?</span><span data-lang="en" hidden>Which option should we prioritize?</span></p>
+          <div class="bar-row"><div class="bar-lbl"><span>Option A</span><b>47%</b></div><div class="bar"><i data-w="47"></i></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span>Option B</span><b>32%</b></div><div class="bar"><i data-w="32"></i></div></div>
+          <div class="bar-row"><div class="bar-lbl"><span>Option C</span><b>21%</b></div><div class="bar"><i data-w="21"></i></div></div>
+        </div>
+      </div>
+      <div class="trends-head">
+        <h5><span data-lang="fr">Qu'est-ce qui change ?</span><span data-lang="en" hidden>What's changing?</span></h5>
+        <p class="panel-sub"><span data-lang="fr">Tendances en direct</span><span data-lang="en" hidden>Live trends</span></p>
+      </div>
+      <div class="trends3">
+        <div class="trend"><b data-count="126" data-prefix="+">+0</b><span data-lang="fr">Nouvelles opinions aujourd'hui</span><span data-lang="en" hidden>New opinions today</span></div>
+        <div class="trend"><b data-count="14" data-prefix="+">+0</b><span data-lang="fr">Nouvelles préoccupations</span><span data-lang="en" hidden>New concerns</span></div>
+        <div class="trend"><b data-count="6" data-prefix="+">+0</b><span data-lang="fr">Sujets émergents</span><span data-lang="en" hidden>Emerging topics</span></div>
+      </div>
+      <p class="dash-answer">
+        <span data-lang="fr">Le tableau de bord donne aux décideurs une réponse simple : <em>que pensent les gens — maintenant ?</em></span>
+        <span data-lang="en" hidden>The dashboard gives decision-makers one simple answer: <em>what do people think — right now?</em></span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 · VOICES → INSIGHT ================= -->
+<section class="sec" id="insight" aria-labelledby="insight-title">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <p class="eyebrow"><span class="num">10</span><span data-lang="fr">Des voix individuelles à l'intelligence collective</span><span data-lang="en" hidden>From individual voices to collective insight</span></p>
+      <h2 id="insight-title"><span data-lang="fr">Chaque voix compte. Ensemble,<br>elles révèlent <em>la vue d'ensemble</em>.</span><span data-lang="en" hidden>Every voice matters. Together,<br>they reveal <em>the bigger picture</em>.</span></h2>
+      <p class="lede"><span data-lang="fr">Pando ne remplace pas les opinions individuelles par un simple chiffre. Il vous laisse explorer l'image collective tout en gardant, derrière, la richesse de chaque conversation.</span><span data-lang="en" hidden>Pando doesn't replace individual opinions with a single number. It lets you explore the collective picture while keeping the richness of individual conversations behind it.</span></p>
+    </div>
+    <div class="insight-list">
+      <div class="rv"><span data-lang="fr">Ce sur quoi les gens s'accordent</span><span data-lang="en" hidden>What people agree on</span></div>
+      <div class="rv d1"><span data-lang="fr">Là où les avis divergent</span><span data-lang="en" hidden>Where opinions differ</span></div>
+      <div class="rv d2"><span data-lang="fr">Ce qui devient important</span><span data-lang="en" hidden>What is becoming important</span></div>
+      <div class="rv d3"><span data-lang="fr">Les préoccupations qui grandissent</span><span data-lang="en" hidden>What concerns are growing</span></div>
+      <div class="rv d4"><span data-lang="fr">Ce que les gens attendent ensuite</span><span data-lang="en" hidden>What people want next</span></div>
+      <div class="rv d5"><span data-lang="fr">Comment les avis évoluent dans le temps</span><span data-lang="en" hidden>How opinions change over time</span></div>
+    </div>
+    <p class="statement rv d3" style="margin-top:48px;font-size:clamp(19px,2.4vw,25px);">
+      <span data-lang="fr">De milliers de conversations à des <em>informations exploitables</em>.</span>
+      <span data-lang="en" hidden>From thousands of conversations to <em>insights you can act on</em>.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 11 · USE CASES ================= -->
+<section class="sec" id="use-cases" aria-labelledby="uc-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">11</span><span data-lang="fr">Cas d'usage</span><span data-lang="en" hidden>Use cases</span></p>
+      <h2 id="uc-title"><span data-lang="fr">Interrogez les gens sur <em>tout ce qui compte</em>.</span><span data-lang="en" hidden>Ask people about <em>anything that matters</em>.</span></h2>
+      <p class="lede"><span data-lang="fr">Pando collecte en continu des opinions sur des produits, des services, des contenus, des espaces et des expériences.</span><span data-lang="en" hidden>Pando can continuously collect opinions about products, services, content, spaces and experiences.</span></p>
+    </div>
+    <div class="grid g3">
+      <div class="card rv"><span class="kicker"><span data-lang="fr">Produits</span><span data-lang="en" hidden>Products</span></span>
+        <h4><span data-lang="fr">Produits</span><span data-lang="en" hidden>Products</span></h4>
+        <p><span data-lang="fr">Comprenez ce que vos clients aiment, n'aiment pas, et veulent améliorer.</span><span data-lang="en" hidden>Understand what customers love, dislike and want to improve.</span></p>
+        <p class="ask"><span data-lang="fr">« Qu'est-ce que vous changeriez dans ce produit ? »</span><span data-lang="en" hidden>"What would you change about this product?"</span></p></div>
+      <div class="card rv d1"><span class="kicker">Services</span>
+        <h4>Services</h4>
+        <p><span data-lang="fr">Découvrez où vos clients sont satisfaits — et où ils rencontrent des difficultés.</span><span data-lang="en" hidden>Discover where customers are satisfied — and where they struggle.</span></p>
+        <p class="ask"><span data-lang="fr">« Comment pourrions-nous améliorer ce service pour vous ? »</span><span data-lang="en" hidden>"How could we make this service better for you?"</span></p></div>
+      <div class="card rv d2"><span class="kicker"><span data-lang="fr">Lieux & espaces</span><span data-lang="en" hidden>Places & spaces</span></span>
+        <h4><span data-lang="fr">Lieux & espaces</span><span data-lang="en" hidden>Places & spaces</span></h4>
+        <p><span data-lang="fr">Comprenez comment les gens vivent les espaces physiques.</span><span data-lang="en" hidden>Understand how people experience physical spaces.</span></p>
+        <p class="ask"><span data-lang="fr">« Comment avez-vous vécu votre expérience ici ? »</span><span data-lang="en" hidden>"How did you feel about your experience here?"</span></p></div>
+      <div class="card rv d3"><span class="kicker"><span data-lang="fr">Contenus</span><span data-lang="en" hidden>Content</span></span>
+        <h4><span data-lang="fr">Contenus</span><span data-lang="en" hidden>Content</span></h4>
+        <p><span data-lang="fr">Découvrez ce que vos audiences apprécient, comprennent, et veulent voir davantage.</span><span data-lang="en" hidden>Discover what audiences enjoy, understand and want more of.</span></p>
+        <p class="ask"><span data-lang="fr">« Qu'avez-vous trouvé le plus intéressant ? »</span><span data-lang="en" hidden>"What did you find most interesting?"</span></p></div>
+      <div class="card rv d4"><span class="kicker"><span data-lang="fr">Villes</span><span data-lang="en" hidden>Cities</span></span>
+        <h4><span data-lang="fr">Villes</span><span data-lang="en" hidden>Cities</span></h4>
+        <p><span data-lang="fr">Écoutez en continu les citoyens sur leurs quartiers, espaces publics, services et projets.</span><span data-lang="en" hidden>Continuously listen to citizens about their neighborhoods, public spaces, services and projects.</span></p>
+        <p class="ask"><span data-lang="fr">« Qu'est-ce qu'on devrait améliorer en premier ? »</span><span data-lang="en" hidden>"What should we improve first?"</span></p></div>
+      <div class="card rv d5"><span class="kicker"><span data-lang="fr">Expériences</span><span data-lang="en" hidden>Experiences</span></span>
+        <h4><span data-lang="fr">Expériences</span><span data-lang="en" hidden>Experiences</span></h4>
+        <p><span data-lang="fr">Capturez le ressenti pendant que l'expérience est encore fraîche.</span><span data-lang="en" hidden>Capture feedback while the experience is still fresh.</span></p>
+        <p class="ask"><span data-lang="fr">« Quel a été le meilleur moment — et que devrions-nous changer ? »</span><span data-lang="en" hidden>"What was the best part of your experience — and what should we change?"</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12 · FOR ORGANIZATIONS ================= -->
+<section class="sec" id="orgs" aria-labelledby="orgs-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">12</span><span data-lang="fr">Pour les organisations</span><span data-lang="en" hidden>For organizations</span></p>
+      <h2 id="orgs-title"><span data-lang="fr">Arrêtez de deviner <em>ce que veulent les gens</em>.</span><span data-lang="en" hidden>Stop guessing <em>what people want</em>.</span></h2>
+      <p class="lede"><span data-lang="fr">Pando offre aux organisations un canal continu vers les personnes qu'elles servent.</span><span data-lang="en" hidden>Pando gives organizations a continuous channel to the people they serve.</span></p>
+    </div>
+    <div class="grid g3">
+      <div class="org rv">
+        <h4><span data-lang="fr">Pour les entreprises</span><span data-lang="en" hidden>For businesses</span></h4>
+        <ul>
+          <li><span data-lang="fr">Comprendre les clients</span><span data-lang="en" hidden>Understand customers</span></li>
+          <li><span data-lang="fr">Améliorer les produits</span><span data-lang="en" hidden>Improve products</span></li>
+          <li><span data-lang="fr">Améliorer les services</span><span data-lang="en" hidden>Improve services</span></li>
+          <li><span data-lang="fr">Renforcer l'engagement</span><span data-lang="en" hidden>Increase engagement</span></li>
+        </ul>
+      </div>
+      <div class="org rv d1">
+        <h4><span data-lang="fr">Pour les villes & organismes publics</span><span data-lang="en" hidden>For cities & public organizations</span></h4>
+        <ul>
+          <li><span data-lang="fr">Écouter les citoyens</span><span data-lang="en" hidden>Listen to citizens</span></li>
+          <li><span data-lang="fr">Atteindre ceux qui participent rarement</span><span data-lang="en" hidden>Reach people who rarely participate</span></li>
+          <li><span data-lang="fr">Comprendre les préoccupations</span><span data-lang="en" hidden>Understand concerns</span></li>
+          <li><span data-lang="fr">Éclairer de meilleures décisions</span><span data-lang="en" hidden>Support better decisions</span></li>
+        </ul>
+      </div>
+      <div class="org rv d2">
+        <h4><span data-lang="fr">Pour toute organisation</span><span data-lang="en" hidden>For organizations of any kind</span></h4>
+        <ul>
+          <li><span data-lang="fr">Poser de meilleures questions</span><span data-lang="en" hidden>Ask better questions</span></li>
+          <li><span data-lang="fr">Écouter plus souvent</span><span data-lang="en" hidden>Listen more often</span></li>
+          <li><span data-lang="fr">Comprendre plus vite</span><span data-lang="en" hidden>Understand faster</span></li>
+          <li><span data-lang="fr">Agir avec confiance</span><span data-lang="en" hidden>Act with confidence</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 13 · CONTINUOUS ENGAGEMENT ================= -->
+<section class="sec" id="continuous" aria-labelledby="cont-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">13</span><span data-lang="fr">Engagement continu</span><span data-lang="en" hidden>Continuous engagement</span></p>
+      <h2 id="cont-title"><span data-lang="fr">N'attendez pas <em>le prochain sondage</em>.</span><span data-lang="en" hidden>Don't wait for <em>the next survey</em>.</span></h2>
+    </div>
+    <div class="compare">
+      <div class="cmp old rv-l">
+        <span class="kicker"><span data-lang="fr">Un sondage demande</span><span data-lang="en" hidden>A survey asks</span></span>
+        <q><span data-lang="fr">Qu'en avez-vous pensé ?</span><span data-lang="en" hidden>What did you think?</span></q>
+      </div>
+      <div class="cmp new rv-r" id="cmpNew">
+        <span class="kicker"><span data-lang="fr">Pando continue de demander</span><span data-lang="en" hidden>Pando keeps asking</span></span>
+        <q><span data-lang="fr">Qu'en pensez-vous maintenant ?</span><span data-lang="en" hidden>What do you think now?</span></q>
+        <q><span data-lang="fr">Est-ce que quelque chose a changé ?</span><span data-lang="en" hidden>Has anything changed?</span></q>
+        <q><span data-lang="fr">Que devrions-nous améliorer ensuite ?</span><span data-lang="en" hidden>What should we improve next?</span></q>
+      </div>
+    </div>
+    <p class="callout rv d2">
+      <span data-lang="fr">Parce que les avis ne sont pas figés, Pando aide les organisations à construire une conversation durable avec les personnes qu'elles servent. <b>Du feedback ponctuel à l'écoute continue.</b></span>
+      <span data-lang="en" hidden>Because opinions are not static, Pando helps organizations build an ongoing conversation with the people they serve. <b>From one-time feedback to continuous listening.</b></span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 14 · PRIVACY & CONSENT ================= -->
+<section class="sec" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow"><span class="num">14</span><span data-lang="fr">Confidentialité & consentement</span><span data-lang="en" hidden>Privacy & consent</span></p>
+      <h2 id="privacy-title"><span data-lang="fr">Écouter commence toujours par <em>le consentement</em>.</span><span data-lang="en" hidden>Listening should always start with <em>consent</em>.</span></h2>
+      <p class="lede"><span data-lang="fr">Les gens doivent savoir quand on leur demande leur avis — et pourquoi. Pando est conçu autour d'une participation responsable.</span><span data-lang="en" hidden>People should know when they are being asked for their opinion — and why. Pando is designed around responsible participation.</span></p>
+    </div>
+    <div class="priv">
+      <div class="card rv"><span class="shield">✓</span><h4><span data-lang="fr">Consentement clair</span><span data-lang="en" hidden>Clear consent</span></h4><p><span data-lang="fr">Les gens savent à quoi ils participent.</span><span data-lang="en" hidden>People know what they are participating in.</span></p></div>
+      <div class="card rv d1"><span class="shield">◎</span><h4><span data-lang="fr">Finalité claire</span><span data-lang="en" hidden>Clear purpose</span></h4><p><span data-lang="fr">Le feedback est recueilli pour une finalité définie.</span><span data-lang="en" hidden>Feedback is collected for a defined purpose.</span></p></div>
+      <div class="card rv d2"><span class="shield">◍</span><h4><span data-lang="fr">Vie privée respectée</span><span data-lang="en" hidden>Privacy-conscious</span></h4><p><span data-lang="fr">Les informations personnelles sont traitées avec soin.</span><span data-lang="en" hidden>Personal information is handled with care.</span></p></div>
+      <div class="card rv d3"><span class="shield">§</span><h4><span data-lang="fr">Pensé RGPD</span><span data-lang="en" hidden>GDPR-conscious</span></h4><p><span data-lang="fr">Conçu avec les exigences européennes de confidentialité en tête.</span><span data-lang="en" hidden>Designed with European privacy requirements in mind.</span></p></div>
+      <div class="card rv d4"><span class="shield">⌘</span><h4><span data-lang="fr">Contrôle</span><span data-lang="en" hidden>Control</span></h4><p><span data-lang="fr">Chacun choisit de participer ou non.</span><span data-lang="en" hidden>People can choose whether or not to participate.</span></p></div>
+    </div>
+    <p class="statement rv d3" style="margin-top:48px;font-size:clamp(19px,2.4vw,25px);">
+      <span data-lang="fr">Mieux écouter commence par <em>le respect</em>.</span>
+      <span data-lang="en" hidden>Better listening starts with <em>respect</em>.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= 15 · THE PANDO PROMISE ================= -->
+<section class="sec" id="promise" aria-labelledby="promise-title">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <p class="eyebrow"><span class="num">15</span><span data-lang="fr">La promesse Pando</span><span data-lang="en" hidden>The Pando promise</span></p>
+      <h2 id="promise-title"><span data-lang="fr">Rendre plus simple le fait <em>d'être entendu</em>.</span><span data-lang="en" hidden>Make it easier for people <em>to be heard</em>.</span></h2>
+    </div>
+    <div class="manifesto">
+      <p class="rv"><span data-lang="fr">Nous pensons que les organisations prennent de meilleures décisions quand elles écoutent <b>en continu</b> les personnes concernées par ces décisions.</span><span data-lang="en" hidden>We believe organizations make better decisions when they <b>continuously listen</b> to the people affected by those decisions.</span></p>
+      <p class="rv d1"><span data-lang="fr">Nous pensons que donner son avis ne devrait pas nécessiter <b>de remplir un formulaire</b>.</span><span data-lang="en" hidden>We believe giving your opinion should not require <b>filling out a form</b>.</span></p>
+      <p class="rv d2"><span data-lang="fr">Nous pensons que chacun devrait pouvoir participer dans <b>la langue où il est le plus à l'aise</b>.</span><span data-lang="en" hidden>We believe everyone should be able to participate in <b>the language they are most comfortable speaking</b>.</span></p>
+      <p class="rv d3"><span data-lang="fr">Et nous pensons que la technologie doit <b>faciliter</b> la participation humaine — pas la remplacer.</span><span data-lang="en" hidden>And we believe technology should make human participation <b>easier</b> — not replace it.</span></p>
+      <p class="rv d4" style="border-bottom:none;"><span data-lang="fr">C'est pour ça que nous construisons Pando.</span><span data-lang="en" hidden>That's why we're building Pando.</span></p>
+      <p class="sign rv d5" style="border:none;"><span data-lang="fr">Gardez l'humain dans la boucle.</span><span data-lang="en" hidden>Keep humans in the loop.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 16 · FINAL CTA ================= -->
+<section class="final" id="demo" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title" class="rv"><span data-lang="fr">Que vous diraient vos clients ou citoyens<br>si parler était <em>aussi simple</em> ?</span><span data-lang="en" hidden>What would your customers or citizens tell you<br>if talking was <em>this easy</em>?</span></h2>
+    <p class="lede rv d1"><span data-lang="fr">Démarrez une conversation continue avec les personnes qui comptent pour vous.</span><span data-lang="en" hidden>Start a continuous conversation with the people who matter to you.</span></p>
+    <form class="cta-row rv d2" id="finalForm" data-source="Final CTA">
+      <label class="sr-only" for="final-email"><span data-lang="fr">Email professionnel</span><span data-lang="en" hidden>Professional email</span></label>
+      <input id="final-email" class="cta-input" type="email" name="email" autocomplete="email" inputmode="email" required placeholder="vous@entreprise.com" data-ph-fr="vous@entreprise.com" data-ph-en="you@company.com">
+      <button class="btn" type="submit"><span data-lang="fr">Réserver une démo Pando</span><span data-lang="en" hidden>Book a Pando Demo</span></button>
+    </form>
+    <p class="form-confirm" id="finalConfirm">✓ <span data-lang="fr">Merci — votre demande a bien été envoyée.</span><span data-lang="en" hidden>Thanks — your request has been sent.</span></p>
+    <p class="cta-micro rv d3"><span data-lang="fr">Démonstration de 15 minutes · Sans engagement</span><span data-lang="en" hidden>15-minute demonstration · No commitment</span></p>
+    <div class="final-or rv d3">
+      <p><span data-lang="fr">Ou demandez-nous simplement : <em>Qu'est-ce que Pando pourrait apprendre de vos clients ou citoyens ?</em></span><span data-lang="en" hidden>Or simply ask us: <em>What could Pando learn from your customers or citizens?</em></span></p>
+      <a href="mailto:support@cod.ooo" class="btn btn-ghost"><span data-lang="fr">Parlez-nous</span><span data-lang="en" hidden>Talk to us</span> →</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="logo">
+          <svg class="logo-mark" viewBox="0 0 34 34" aria-hidden="true">
+            <circle cx="17" cy="17" r="15.5" fill="none" stroke="var(--pine)" stroke-width="1.6"/>
+            <circle cx="17" cy="17" r="4.4" fill="var(--pine)"/>
+            <circle cx="17" cy="6.5" r="2" fill="var(--gold)"/>
+            <circle cx="26.5" cy="22" r="2" fill="var(--pine-bright)"/>
+            <circle cx="8" cy="23" r="2" fill="var(--pine-bright)"/>
+            <path d="M17 8.5 V12.6 M24.8 21 L21 18.8 M9.8 21.8 L13 19" stroke="var(--pine)" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span>pando</span>
+        </a>
+        <p class="tag"><span data-lang="fr">Gardez l'humain dans la boucle.</span><span data-lang="en" hidden>Keep humans in the loop.</span></p>
+        <p><span data-lang="fr">Collecte d'opinions intelligente et continue, par des conversations naturelles.</span><span data-lang="en" hidden>Smart, continuous opinion collection through natural conversations.</span></p>
+        <div class="lang footer-lang" role="group" aria-label="Langue / Language">
+          <button aria-pressed="true" data-lang-btn="fr">FR</button>
+          <button aria-pressed="false" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4><span data-lang="fr">Produit</span><span data-lang="en" hidden>Product</span></h4>
+        <a href="#how-it-works"><span data-lang="fr">Comment ça marche</span><span data-lang="en" hidden>How it works</span></a>
+        <a href="#why-voice"><span data-lang="fr">Pourquoi la voix ?</span><span data-lang="en" hidden>Why voice?</span></a>
+        <a href="#dashboard"><span data-lang="fr">Tableau de bord</span><span data-lang="en" hidden>Live dashboard</span></a>
+        <a href="#use-cases"><span data-lang="fr">Cas d'usage</span><span data-lang="en" hidden>Use cases</span></a>
+      </div>
+      <div class="foot-col">
+        <h4><span data-lang="fr">Pour</span><span data-lang="en" hidden>For</span></h4>
+        <a href="#orgs"><span data-lang="fr">Entreprises</span><span data-lang="en" hidden>Businesses</span></a>
+        <a href="#orgs"><span data-lang="fr">Villes & organismes publics</span><span data-lang="en" hidden>Cities & Public Organizations</span></a>
+        <a href="#use-cases"><span data-lang="fr">Tourisme & hôtellerie</span><span data-lang="en" hidden>Tourism & hospitality</span></a>
+        <a href="#use-cases"><span data-lang="fr">Expérience client</span><span data-lang="en" hidden>Customer Experience</span></a>
+      </div>
+      <div class="foot-col">
+        <h4><span data-lang="fr">Confiance</span><span data-lang="en" hidden>Trust</span></h4>
+        <a href="#privacy"><span data-lang="fr">Confidentialité</span><span data-lang="en" hidden>Privacy</span></a>
+        <a href="#privacy">RGPD / GDPR</a>
+        <a href="#privacy"><span data-lang="fr">Consentement</span><span data-lang="en" hidden>Consent</span></a>
+      </div>
+      <div class="foot-col">
+        <h4><span data-lang="fr">Société</span><span data-lang="en" hidden>Company</span></h4>
+        <a href="#promise"><span data-lang="fr">À propos de Pando</span><span data-lang="en" hidden>About Pando</span></a>
+        <a href="mailto:support@cod.ooo">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025–2026 Pando SAS · Paris, France</span>
+      <span class="tagline"><span data-lang="fr">Gardez l'humain dans la boucle.</span><span data-lang="en" hidden>Keep humans in the loop.</span></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  const rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- langue FR / EN ---------- */
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.hidden = el.getAttribute('data-lang') !== lang;
+    });
+    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === lang);
+    });
+    document.querySelectorAll('input[data-ph-fr]').forEach(inp => {
+      inp.placeholder = inp.getAttribute(lang === 'fr' ? 'data-ph-fr' : 'data-ph-en');
+    });
+    try{ localStorage.setItem('pando-lang', lang); }catch(e){}
+  }
+  document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang-btn')));
+  });
+  let saved = 'fr';
+  try{ saved = localStorage.getItem('pando-lang') || 'fr'; }catch(e){}
+  setLang(saved);
+
+  /* ---------- header : ombre + barre de progression ---------- */
+  const header = document.getElementById('siteHeader');
+  const progress = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 12);
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }, {passive:true});
+
+  /* ---------- menu mobile ---------- */
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (menuBtn){
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }));
+  }
+
+  /* ---------- reveals au scroll ---------- */
+  const revealEls = document.querySelectorAll('.rv,.rv-l,.rv-r');
+  if (!rm && 'IntersectionObserver' in window){
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); }
+      });
+    }, {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+    revealEls.forEach(el => obs.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('on'));
+  }
+
+  /* ---------- grove : dessin des racines ---------- */
+  const grove = document.getElementById('grove');
+  if (grove){
+    if (rm){ grove.querySelectorAll('path').forEach(p=>p.style.strokeDashoffset=0); grove.querySelectorAll('circle').forEach(c=>c.style.opacity=.85); }
+    else { setTimeout(() => grove.classList.add('play'), 350); }
+  }
+
+  /* ---------- compteurs animés ---------- */
+  const counters = document.querySelectorAll('[data-count]');
+  function runCount(el){
+    const target = parseInt(el.getAttribute('data-count'), 10);
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const t0 = performance.now(), dur = 1400;
+    function tick(now){
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const v = Math.round(target * eased);
+      el.textContent = prefix + v.toLocaleString('en-US') + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!rm && 'IntersectionObserver' in window){
+    const cObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting){ runCount(e.target); cObs.unobserve(e.target); } });
+    }, {threshold:.6});
+    counters.forEach(el => cObs.observe(el));
+  } else {
+    counters.forEach(el => {
+      const t = el.getAttribute('data-count');
+      el.textContent = (el.getAttribute('data-prefix')||'') + parseInt(t,10).toLocaleString('en-US') + (el.getAttribute('data-suffix')||'');
+    });
+  }
+
+  /* ---------- barres du dashboard ---------- */
+  const bars = document.querySelectorAll('.bar i[data-w]');
+  if (!rm && 'IntersectionObserver' in window){
+    const bObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting){ e.target.style.width = e.target.getAttribute('data-w') + '%'; bObs.unobserve(e.target); }
+      });
+    }, {threshold:.5});
+    bars.forEach(b => bObs.observe(b));
+  } else {
+    bars.forEach(b => b.style.width = b.getAttribute('data-w') + '%');
+  }
+
+  /* ---------- questions successives (section 13) ---------- */
+  const cmpNew = document.getElementById('cmpNew');
+  if (cmpNew && 'IntersectionObserver' in window){
+    const qObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting){ cmpNew.classList.add('on'); qObs.unobserve(cmpNew); } });
+    }, {threshold:.4});
+    qObs.observe(cmpNew);
+  } else if (cmpNew){ cmpNew.classList.add('on'); }
+
+  /* ---------- conversation du hero (boucle) ---------- */
+  (function(){
+    const steps = Array.from(document.querySelectorAll('#demoFlow [data-step]'));
+    const typing = document.getElementById('typing');
+    const timerEl = document.getElementById('callTimer');
+    if (!steps.length) return;
+    if (rm){ steps.forEach(s => s.classList.add('show')); if(timerEl) timerEl.textContent = '00:34'; return; }
+    let seconds = 0, interval = null;
+    const pad = n => String(n).padStart(2,'0');
+    function startTimer(){
+      seconds = 0; timerEl.textContent = '00:00'; clearInterval(interval);
+      interval = setInterval(() => { seconds++; timerEl.textContent = pad(Math.floor(seconds/60)) + ':' + pad(seconds%60); }, 1000);
+    }
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    async function loop(){
+      while (true){
+        steps.forEach(s => s.classList.remove('show'));
+        typing.hidden = true; startTimer(); await wait(800);
+        for (const step of steps){
+          const isAgent = step.classList.contains('them');
+          if (isAgent){ typing.hidden = false; await wait(1150); typing.hidden = true; }
+          else { await wait(850); }
+          step.classList.add('show');
+          await wait(isAgent ? 950 : 1200);
+        }
+        clearInterval(interval);
+        await wait(4200);
+      }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) clearInterval(interval); });
+    loop();
+  })();
+
+  /* ---------- formulaires -> support@cod.ooo (FormSubmit + repli mailto) ---------- */
+  const SUPPORT = 'support@cod.ooo';
+  const ENDPOINT = 'https://formsubmit.co/ajax/' + SUPPORT;
+  function send(email, source){
+    return fetch(ENDPOINT, {
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify({
+        email: email,
+        formulaire: source,
+        envoye_le: new Date().toLocaleString('fr-FR'),
+        _subject: 'Demande de démo depuis pand.ooo',
+        _template: 'table'
+      })
+    }).catch(() => {
+      const body = 'Email : ' + email + '\nFormulaire : ' + source;
+      window.location.href = 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent('Demande de démo Pando') + '&body=' + encodeURIComponent(body);
+    });
+  }
+  function wire(formId, confirmId){
+    const form = document.getElementById(formId);
+    if (!form) return;
+    const confirmEl = document.getElementById(confirmId);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const input = form.querySelector('input[type="email"]');
+      const email = input.value.trim();
+      if (!email || !input.checkValidity()){ input.reportValidity(); return; }
+      const btn = form.querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
+      send(email, form.dataset.source).then(() => {
+        form.reset();
+        if (confirmEl){
+          confirmEl.classList.add('show');
+          setTimeout(() => confirmEl.classList.remove('show'), 5000);
+        }
+      }).finally(() => { if (btn) btn.disabled = false; });
+    });
+  }
+  wire('heroForm','heroConfirm');
+  wire('finalForm','finalConfirm');
+})();
+</script>
+
+</body>
+</html>
